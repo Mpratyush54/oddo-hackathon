@@ -21,7 +21,7 @@ export function NotificationPreferences() {
   }, [member?.id, member?.phone, member?.whatsappOptIn]);
   return (
     <section className="portal-panel portal-latest">
-      <CardHeader title="Keep me in the loop" subtitle="Choose how your club can reach you." />
+      <CardHeader title="WhatsApp" subtitle="Your number and consent for club messages." />
       {member ? (
         <form
           onSubmit={(e) => {

@@ -374,7 +374,7 @@ export function CommunicationsPage() {
     ];
     if (!phones.length) {
       toast(
-        'No opted-in phone numbers in this audience. Add your approved test number and consent in your profile.',
+        'No opted-in phone numbers in this audience. Add your approved test number and consent in Settings.',
       );
       return;
     }

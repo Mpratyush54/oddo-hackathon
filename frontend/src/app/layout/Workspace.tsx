@@ -31,6 +31,7 @@ import { FinancePage } from '../../features/finance/pages/Finance';
 import { CommunicationsPage } from '../../features/communications/pages/Communications';
 import { CollegeDashboard } from '../../features/college/pages/CollegeDashboard';
 import { RoleDashboard } from '../../features/dashboard/pages/RoleDashboard';
+import { AccountSettings } from '../../features/account/pages/AccountSettings';
 import { PersonalProfile } from '../../features/account/pages/Profile';
 import { MemberCard } from '../../features/membership/pages/MemberCard';
 import { MyTickets } from '../../features/tickets/pages/MyTickets';
@@ -280,7 +281,10 @@ export default function Workspace() {
         ];
   const myNav =
     role === 'college'
-      ? [{ to: '/app/profile', label: 'My profile', icon: 'UserRound' }]
+      ? [
+          { to: '/app/profile', label: 'My profile', icon: 'UserRound' },
+          { to: '/app/settings', label: 'Settings', icon: 'Settings2' },
+        ]
       : personal.filter((n) => !n.permission || can(n.permission));
   const tools =
     role === 'college'
@@ -800,6 +804,7 @@ export default function Workspace() {
                   </div>
                   {[
                     ['UserRound', 'My profile', '/app/profile'],
+                    ['Settings2', 'Settings', '/app/settings'],
                     ...(role === 'college'
                       ? []
                       : [
@@ -1001,7 +1006,7 @@ export default function Workspace() {
               }
             />
             <Route path="calendar" element={<CampusCalendar />} />
-            <Route path="settings" element={<Navigate to="/app/profile?settings=1" replace />} />
+            <Route path="settings" element={<AccountSettings />} />
             <Route
               path="check-in"
               element={

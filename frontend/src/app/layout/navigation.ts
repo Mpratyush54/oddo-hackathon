@@ -26,4 +26,5 @@ export const personal: NavItem[] = [
   { to: '/app/refunds', label: 'Payments & refunds', icon: 'Receipt' },
   { to: '/app/my-tasks', label: 'My tasks', icon: 'ListTodo' },
   { to: '/app/expenses', label: 'My expenses', icon: 'Receipt', permission: 'request_expense' },
+  { to: '/app/settings', label: 'Settings', icon: 'Settings2' },
 ];
